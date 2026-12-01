@@ -1,3 +1,4 @@
+import { homePage } from './home.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,29 +25,7 @@ const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 const org = { '@type': 'Organization', '@id': origin + '/#organizacao', name: 'DropFlow', url: origin };
 const cityLink = (city) => '<a href="' + cityPath(city) + '">' + escape(city.name) + '</a>';
 const list = (items) => '<ul class="points">' + items.map((item) => '<li>' + item + '</li>').join('') + '</ul>';
-const solutionGroups = [
-  ['Automatizar a operação', 'atendimento.webp', ['automacao-de-processos', 'agentes-de-ia', 'whatsapp-e-crm']],
-  ['Conectar ferramentas e dados', 'sistemas.webp', ['integracao-de-sistemas', 'dados-e-dashboards']],
-  ['Construir ou evoluir sistemas', null, ['sistemas-sob-medida', 'sites-e-portais', 'modernizacao-e-sustentacao']]
-];
-
-const featuredCards = '<div class="featured-grid">' + solutionGroups.map(([title, photo, slugs]) => {
-  const links = slugs.map((slug) => {
-    const service = services.find((item) => item.slug === slug);
-    return `<a href="${servicePath(service)}">${service.name}</a>`;
-  });
-  return `<article class="featured-card">${photo ? `<div class="featured-media"><img src="/images/${photo}" width="850" height="500" alt="" loading="lazy"></div>` : ''}
-    <div><h3>${title}</h3>${list(links)}</div>
-  </article>`;
-}).join('') + '</div>';
-
-const scenarios = [
-  ['Leads sem retorno', 'A conversa fica no WhatsApp e o retorno depende de alguém lembrar.', 'A oportunidade entra no CRM com responsável e prazo. Se ficar parada, a equipe recebe um aviso.', '/servicos/whatsapp-e-crm/', 'Organizar atendimento e vendas'],
-  ['Dados digitados duas vezes', 'A equipe copia cadastros e pedidos entre sistemas e precisa conferir qual versão está certa.', 'O sistema de referência alimenta as demais ferramentas. Divergências são encaminhadas para revisão.', '/servicos/integracao-de-sistemas/', 'Conectar sistemas'],
-  ['Relatórios refeitos toda semana', 'Alguém exporta arquivos e repete os mesmos ajustes antes de cada reunião.', 'Um painel reúne os dados e informa quando foram atualizados, com indicadores definidos pela equipe.', '/servicos/dados-e-dashboards/', 'Organizar dados e indicadores']
-];
-
-const navigation = '<a href="/#solucoes">Soluções</a><a href="/#metodo">Como funciona</a><a href="/cidades/">Áreas atendidas</a>';
+const navigation = '<a href="/#solucoes">Soluções</a><a href="/#crmwhats">CRMWhats</a><a href="/#metodo">Como funciona</a><a href="/#conteudos">Conteúdos</a>';
 
 const serviceCards = (items) => '<div class="cards">' + items.map((item) => `
   <article class="card"><span class="icon" aria-hidden="true">${item.icon}</span>
@@ -87,14 +66,14 @@ function addPage(path, title, description, body, parents = [], schema = []) {
   <meta property="og:locale" content="pt_BR"><meta property="og:type" content="website">
   <meta property="og:title" content="${escape(title)} | DropFlow">
   <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/design.css">
   <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>
 </head>
 <body${path === '/' ? ' class="home"' : ''}>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   ${path === '/' ? `<header class="home-masthead wrap">
     <a class="brand" href="/"><span class="mark" aria-hidden="true">↗</span>Drop<span>Flow</span></a>
-    <nav class="home-navigation" aria-label="Navegação principal">${navigation}<a href="/contato/">Contato</a></nav>
+    <nav class="home-navigation" aria-label="Navegação principal">${navigation}</nav>
     <a class="button button-small home-whatsapp" href="${contact}">Conversar no WhatsApp</a>
   </header>` : `<header class="header"><div class="wrap nav">
     <a class="brand" href="/"><span class="mark" aria-hidden="true">↗</span>Drop<span>Flow</span></a>
@@ -115,77 +94,7 @@ const intro = (title, description, actions = '') => `<section class="intro"><h1>
 
 addPage('/', 'Automação, integração de sistemas e IA para empresas',
   'A DropFlow conecta sistemas, automatiza processos e implanta agentes de IA para empresas. Conheça os serviços e solicite um diagnóstico.',
-  `<script type="module" src="/motion.js"></script>
-  <div class="hero-scene">
-  <section class="hero" aria-labelledby="abertura">
-    <div class="hero-backdrop" aria-hidden="true">
-      <div class="hero-clouds hero-clouds-distant"></div>
-      <span class="hero-wordmark">${Array.from('DropFlow', (letter, index) => `<span style="--letter: ${index}">${letter}</span>`).join('')}</span>
-      <img class="hero-photo" src="/images/agente-de-ia.webp" width="1600" height="900" alt="" fetchpriority="high">
-      <div class="hero-clouds hero-clouds-near"></div>
-    </div>
-    <div class="hero-inner wrap">
-      <h1 id="abertura">Automação e integração <em>para empresas.</em></h1>
-      <div class="hero-content">
-        <p class="lead">Conectamos ERP, CRM e WhatsApp para reduzir retrabalho e dar à sua equipe visibilidade do primeiro contato à entrega.</p>
-        <div class="actions"><a class="button" href="/contato/">Pedir diagnóstico</a><a class="button secondary" href="#solucoes">Explorar soluções</a></div>
-      </div>
-      <div class="hero-flow">
-          <strong>Da conversa ao acompanhamento</strong>
-          <ol><li>Pedido no WhatsApp</li><li>Triagem com IA</li><li>Registro no CRM</li></ol>
-      </div>
-    </div>
-    <div class="hero-cloud-exit" aria-hidden="true"></div>
-  </section>
-  </div>
-  <div class="wrap">
-  <section class="home-statement" aria-label="Como trabalhamos">
-    <p>Conectamos o que sua equipe já usa para que <em>o trabalho flua.</em></p>
-  </section>
-  <section class="diagnostic-strip" aria-labelledby="diagnostico">
-    <h2 id="diagnostico">O que avaliamos no diagnóstico</h2>
-    <ul><li><strong>Processo atual</strong><span>Onde o trabalho para ou precisa ser refeito.</span></li>
-    <li><strong>Integrações possíveis</strong><span>Quais sistemas podem trocar informações.</span></li>
-    <li><strong>Primeira entrega</strong><span>Qual etapa vale testar antes de ampliar.</span></li></ul>
-  </section>
-  <section class="section" aria-labelledby="gargalos">
-    <div class="section-head"><h2 id="gargalos">Onde sua equipe perde tempo hoje?</h2></div>
-    <div class="problem-cards">${scenarios.map(([title, before, after, url, label], index) => `
-      <details class="scenario" name="gargalos"${index === 0 ? ' open' : ''}>
-        <summary>${title}</summary>
-        <dl class="comparison"><div><dt>Como costuma ser</dt><dd>${before}</dd></div>
-        <div><dt>Como pode ficar</dt><dd>${after}</dd></div></dl>
-        <a href="${url}">${label}</a>
-      </details>`).join('')}
-    </div>
-  </section>
-  </div>
-  <section class="section home-solutions" id="solucoes"><div class="wrap"><div class="section-head"><h2>Soluções para sua operação</h2><a href="/servicos/">Ver todos os serviços</a></div>
-    ${featuredCards}
-  </div>
-  </section>
-  <section class="story-band" aria-labelledby="exemplo">
-    <div class="wrap split">
-    <div><h2 id="exemplo">Do WhatsApp à próxima ação no CRM</h2><p>Imagine um orçamento que chega pelo WhatsApp, é repassado por mensagem e acaba numa planilha. Quem recebeu sabe do pedido, mas o restante da equipe pode perder o prazo sem perceber.</p><p>Este exemplo mostra como a DropFlow pode estruturar esse fluxo. A implantação depende do volume, das regras e das ferramentas do seu time.</p><a href="/servicos/whatsapp-e-crm/">Conhecer a solução de WhatsApp e CRM</a></div>
-    <div class="panel story-steps"><h3>Como o fluxo pode funcionar</h3><ol class="points"><li>O contato é identificado e a oportunidade é registrada no CRM.</li><li>A solicitação é encaminhada com histórico e responsável.</li><li>Se o prazo passar, a equipe recebe um aviso para retomar o atendimento.</li></ol></div>
-    </div>
-  </section>
-  <div class="wrap">
-  <section class="section method" id="metodo"><div class="section-head"><h2>Do diagnóstico à operação</h2></div>
-    <ol class="method-list"><li><h3>Escolher o gargalo</h3><p>Mapeamos como o trabalho acontece hoje e definimos uma primeira entrega com sua equipe.</p></li>
-    <li><h3>Testar antes de ampliar</h3><p>Validamos o fluxo com cenários reais, incluindo o que fazer quando uma integração falha ou o atendimento exige alguém da equipe.</p></li>
-    <li><h3>Acompanhar o uso</h3><p>Combinamos o que observar depois da implantação, como tempo de resposta, retrabalho ou solicitações fora do prazo.</p></li></ol></section>
-  <section class="section split" aria-labelledby="tecnologia"><div><h2 id="tecnologia">Tecnologia que se encaixa no seu fluxo</h2><p>O diagnóstico identifica quais conexões são viáveis e o que precisa de desenvolvimento sob medida.</p></div>
-    <div class="panel"><ul class="points"><li><strong>APIs e webhooks</strong> para trocar dados entre ERP, CRM e outras ferramentas.</li><li><strong>n8n</strong> para automatizar rotinas e encaminhar exceções.</li><li><strong>Agentes de IA</strong> para triagem e atendimento com passagem para uma pessoa.</li></ul></div></section>
-  <section class="section"><div class="section-head"><div><h2>DropFlow no Vale do Itajaí</h2><p>Projetamos automações, integrações e sistemas em torno do trabalho que sua equipe já faz. Conheça as soluções por cidade ou saiba mais sobre a <a href="https://dropflow.com.br/">DropFlow</a>.</p></div><a href="/cidades/">Explorar áreas atendidas</a></div>${cityCards(localCities)}</section>
-  <section class="section faq" aria-labelledby="duvidas"><h2 id="duvidas">Perguntas frequentes</h2>
-    <div><details><summary>Preciso trocar os sistemas que já uso?</summary><p>O diagnóstico começa pelas ferramentas atuais. Se elas disponibilizarem APIs ou outra forma segura de integração, podemos conectá-las ao fluxo.</p></details>
-    <details><summary>Posso começar automatizando um único processo?</summary><p>Sim. Podemos começar por uma rotina prioritária, testar exceções com a equipe e usar o resultado para planejar as próximas etapas.</p></details>
-    <details><summary>Quanto custa e quanto tempo leva?</summary><p>O escopo depende dos sistemas envolvidos, do volume e das regras do processo. No diagnóstico, levantamos esses pontos para estimar a primeira etapa e o que ela inclui.</p></details>
-    <details><summary>E se o agente de IA não souber responder?</summary><p>O projeto define quais fontes o agente pode consultar e em que situações ele deve encaminhar a conversa para a equipe.</p></details>
-    <details><summary>O que devo levar para o diagnóstico?</summary><p>Descreva o processo, quem participa dele e quais sistemas são usados. Exemplos de atrasos ou retrabalho ajudam a definir o primeiro passo.</p></details></div>
-  </section>
-  <section class="closing"><div><h2>Qual processo você quer resolver primeiro?</h2><p>Conte onde a rotina trava e quais sistemas sua equipe usa.</p></div><div class="closing-actions"><a class="button" href="/contato/">Pedir diagnóstico</a><a href="${contact}">Conversar no WhatsApp</a></div></section></div>`);
+  homePage(contact, whatsappIcon));
 
 addPage('/servicos/', 'Serviços de tecnologia para empresas',
   'Veja o escopo dos serviços da DropFlow em automação, integrações, inteligência artificial, software, dados e operação comercial.',
@@ -195,7 +104,8 @@ addPage('/servicos/', 'Serviços de tecnologia para empresas',
 for (const service of services) {
   const related = services.filter((candidate) => candidate !== service).slice(0, 3);
   addPage(servicePath(service), service.name, service.description,
-    intro(service.name, service.description) + `<section class="section split"><div><h2>O que pode entrar no projeto</h2>${list(service.examples)}</div>
+    intro(service.name, service.description, '<div class="actions"><a class="button" href="' + contact + '?text=' + encodeURIComponent('Olá! Quero conversar sobre ' + service.name.toLowerCase() + ' na minha empresa.') + '">' + whatsappIcon + ' Conversar sobre esta solução</a></div>') +
+    '<section class="service-practice"><p class="eyebrow">Como funciona na prática</p><h2>' + escape(service.examples[0]) + '</h2><p>Partimos do processo atual, definimos as conexões e validamos a execução com sua equipe.</p><ol class="practice-path"><li>Entrada da informação</li><li>Regras e integrações</li><li>Ação e acompanhamento</li></ol></section>' + `<section class="section split"><div><h2>O que pode entrar no projeto</h2>${list(service.examples)}</div>
     <div class="panel"><h2>O que avaliamos no diagnóstico</h2><p>${service.scope}</p></div></section>
     <section class="section"><h2>Serviços relacionados</h2>${serviceCards(related)}</section>` + closing,
     [['Serviços', '/servicos/']], [{ '@type': 'Service', name: service.name, description: service.description, provider: { '@id': org['@id'] } }]);

@@ -1,67 +1,150 @@
+const demo = document.querySelector('.flow-demo');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const scene = document.querySelector('.hero-scene');
+const activeAnimations = new Set();
 
-if (scene) {
-  const pointer = matchMedia('(hover: hover) and (pointer: fine)');
-  let frame = 0;
-  const paint = () => {
-    frame = 0;
-    const { top, height } = scene.getBoundingClientRect();
-    const stageHeight = scene.firstElementChild.offsetHeight;
-    const stickyTop = Math.min(0, document.documentElement.clientHeight - stageHeight);
-    const distance = height - stageHeight;
-    const progress = distance > 0 ? Math.min(1, Math.max(0, (stickyTop - top) / distance)) : 0;
-    scene.style.setProperty('--scene-sticky-top', `${stickyTop}px`);
-    scene.style.setProperty('--scene-progress', progress.toFixed(4));
-    if (!reducedMotion.matches) {
-      const scrollRange = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const pageProgress = scrollRange > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollRange)) : 0;
-      document.body.style.setProperty('--page-progress', pageProgress.toFixed(4));
-    }
-  };
-  const update = () => {
-    if (!frame) frame = requestAnimationFrame(paint);
-  };
-  const resetPointer = () => {
-    scene.style.removeProperty('--scene-x');
-    scene.style.removeProperty('--scene-y');
-  };
-  const configure = () => {
-    scene.classList.toggle('scene-motion', !reducedMotion.matches);
-    resetPointer();
-    update();
-  };
-  scene.addEventListener('pointermove', (event) => {
-    if (!pointer.matches || reducedMotion.matches || event.pointerType !== 'mouse') return;
-    const { left, top, width, height } = scene.firstElementChild.getBoundingClientRect();
-    scene.style.setProperty('--scene-x', `${((event.clientX - left) / width - 0.5) * 52}px`);
-    scene.style.setProperty('--scene-y', `${((event.clientY - top) / height - 0.5) * 36}px`);
+function animateElement(element, keyframes, options) {
+  if (reducedMotion.matches || typeof element.animate !== 'function') return;
+  const animation = element.animate(keyframes, options);
+  activeAnimations.add(animation);
+  animation.finished.catch(() => {}).finally(() => activeAnimations.delete(animation));
+}
+
+function animateIllustration(container) {
+  const parts = container.querySelectorAll('.selected, .owner, .message, .next-task, .record div, .task-example, .mini-pipeline > div');
+  parts.forEach((part, index) => {
+    animateElement(part, [
+      { opacity: 0, transform: 'translateY(12px)' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ], {
+      duration: 480,
+      delay: index * 360,
+      easing: 'cubic-bezier(.2,.75,.25,1)',
+      fill: 'backwards'
+    });
   });
-  scene.addEventListener('pointerleave', resetPointer);
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  reducedMotion.addEventListener('change', configure);
-  configure();
+}
+
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) {
+    activeAnimations.forEach((animation) => animation.cancel());
+    activeAnimations.clear();
+  }
+});
+function track(event, detail = {}) {
+  window.dispatchEvent(new CustomEvent('dropflow:interaction', { detail: { event, ...detail } }));
+  if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event, ...detail });
+}
+if (demo) {
+  const stages = [...demo.querySelectorAll('.flow-stage')];
+  const buttons = [...demo.querySelectorAll('[data-step]')];
+  let current = 0;
+  let timer;
+  let visible = false;
+  let playing = !reducedMotion.matches;
+  function schedule() {
+    clearTimeout(timer);
+    demo.querySelector('.demo-status').setAttribute('aria-live', playing ? 'off' : 'polite');
+    if (playing && visible && !document.hidden && !reducedMotion.matches) {
+      timer = setTimeout(() => {
+        show((current + 1) % stages.length, true, false);
+        schedule();
+      }, 4000);
+    }
+  }
+  function show(index, announce = true, manual = true) {
+    if (announce && manual) {
+      playing = false;
+      schedule();
+    }
+    stages.forEach((stage) => stage.getAnimations({ subtree: true }).forEach((animation) => animation.cancel()));
+    current = Math.max(0, Math.min(stages.length - 1, index));
+    demo.style.setProperty('--flow-progress', current / (stages.length - 1));
+    stages.forEach((stage, i) => { stage.hidden = i !== current; });
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
+    demo.querySelector('.demo-status').textContent = 'Etapa ' + (current + 1) + ' de ' + stages.length;
+    if (announce) {
+      if (manual) track('demo_interaction', { step: current + 1 });
+      animateElement(stages[current],
+        [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 250, easing: 'ease-out' }
+      );
+      animateIllustration(stages[current]);
+    }
+  }
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => show(index));
+    button.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const target = event.key === 'Home' ? 0 : event.key === 'End' ? stages.length - 1 :
+        Math.max(0, Math.min(stages.length - 1, index + (event.key === 'ArrowRight' ? 1 : -1)));
+      show(target);
+      buttons[target].focus();
+    });
+  });
+  document.querySelector('[data-demo-start]').addEventListener('click', () => {
+    show(0);
+    demo.focus({ preventScroll: true });
+  });
+  show(0, false);
+  demo.addEventListener('focusin', () => {
+    playing = false;
+    schedule();
+  });
+  demo.addEventListener('focusout', (event) => {
+    if (!demo.contains(event.relatedTarget)) {
+      playing = !reducedMotion.matches;
+      schedule();
+    }
+  });
+  document.addEventListener('visibilitychange', schedule);
+  reducedMotion.addEventListener('change', () => {
+    playing = !reducedMotion.matches && !demo.contains(document.activeElement);
+    schedule();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }, { threshold: .35 }).observe(demo);
+  }
+  schedule();
+}
+
+const product = document.querySelector('.product-example');
+if (product) {
+  const replay = document.createElement('button');
+  replay.type = 'button';
+  replay.className = 'replay-illustration';
+  replay.textContent = 'Rever animação';
+  replay.setAttribute('aria-label', 'Rever a animação do atendimento no CRMWhats');
+  product.querySelector('figcaption').append(replay);
+  replay.addEventListener('click', () => {
+    product.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+    animateIllustration(product);
+  });
 }
 
 if ('IntersectionObserver' in window) {
-  const reveal = new IntersectionObserver((entries, observer) => {
+  const entrance = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       observer.unobserve(entry.target);
-      if (reducedMotion.matches) continue;
-      if (entry.target.classList.contains('featured-media')) {
-        entry.target.classList.add('is-revealing');
-      } else if (typeof entry.target.animate === 'function') {
-        entry.target.animate(
-          [{ opacity: 0.55, transform: 'translateY(24px)' }, { opacity: 1, transform: 'translateY(0)' }],
-          { duration: 620, easing: 'cubic-bezier(.2,.75,.3,1)' }
-        );
+      if (entry.target.matches('.product-example, .flow-demo')) {
+        animateIllustration(entry.target);
+      } else {
+        const color = entry.target.classList.contains('whatsapp-float') ? '20, 108, 66' : '255, 203, 50';
+        animateElement(entry.target, [
+          { boxShadow: '0 0 0 0 rgba(' + color + ', .4)' },
+          { boxShadow: '0 0 0 12px rgba(' + color + ', 0)', offset: .7 },
+          { boxShadow: '0 0 0 0 rgba(' + color + ', 0)' }
+        ], { duration: 1500, iterations: 3, easing: 'ease-out' });
       }
     }
-  }, { threshold: 0.15 });
-
-  document.querySelectorAll(
-    '.home-statement p, .diagnostic-strip li, .section-head, .problem-cards, .featured-media, .featured-card:last-child, .story-band .split, .method-list li, [aria-labelledby="tecnologia"] > div, .city-cards .card, .faq, .closing, .footer-row'
-  ).forEach((element) => reveal.observe(element));
+  }, { threshold: .25 });
+  document.querySelectorAll('.product-example, .flow-demo, a.button[href*="wa.me/"], .whatsapp-float').forEach((element) => entrance.observe(element));
 }
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href]');
+  if (link && new URL(link.href).hostname === 'wa.me') track('whatsapp_click', { location: link.closest('section')?.id || 'navigation' });
+});

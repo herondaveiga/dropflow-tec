@@ -1,5 +1,22 @@
 # Changelog
 
+## Não versionado — 2026-11-30
+
+- Removida a barra inferior de controles do fluxo. Reprodução em loop com retorno da quarta à primeira etapa, pausa durante navegação por foco e respeito ao movimento reduzido.
+
+## Não versionado — 2026-11-30
+
+- Animadas as ilustrações de atendimento em sequência ao entrar na tela, com opção de rever o CRMWhats.
+- Adicionada pulsação de destaque aos botões de WhatsApp, com duração limitada e respeito ao movimento reduzido.
+- Adicionado avanço automático ao fluxo com pausa, navegação manual e linha de progresso. Ampliado o WhatsApp flutuante com chamada de conversa e área reservada no celular.
+
+## Não versionado — 2026-11-30
+
+- Redesenhada a home com demonstração interativa em quatro etapas, seis soluções, destaque ilustrativo do CRMWhats, método e seleção de artigos oficiais.
+- Aplicado o sistema visual às páginas internas e incluídos exemplos e contato contextual nas páginas de serviço.
+- Diferenciados os eventos de interação com a demonstração e clique no WhatsApp, com envio ao dataLayer somente quando já disponível.
+- Entrega em prévia local. O projeto continua sem versão numérica identificada.
+
 ## Não versionado — 2026-11-27
 
 - Suavizada a saída da névoa e corrigido o início da transição em telas mais baixas. Estendida a névoa em paralaxe por toda a home, com animações de entrada nas seções e no rodapé.
