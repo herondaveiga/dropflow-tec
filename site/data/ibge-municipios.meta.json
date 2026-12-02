@@ -1,0 +1,8 @@
+{
+  "sourceUrl": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios?orderBy=nome",
+  "collectedOn": "2026-12-02",
+  "sha256": "9300fe82e0d7677a4ddfe408b5f995647b38d3ea81c014b81e6b434fc81a434e",
+  "records": 5571,
+  "publisher": "IBGE",
+  "referenceUrl": "https://www.ibge.gov.br/explica/codigos-dos-municipios.php"
+}

@@ -3,6 +3,8 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { guides, guideDate } from './guides.mjs';
+import { registry, registryMeta, registryRoot, registryStatePath } from './municipality-registry.mjs';
+import { municipalityPath, parseCsv } from '../website/municipios-core.js';
 
 const root = fileURLToPath(new URL('../website/', import.meta.url));
 const origin = 'https://dropflow.tec.br';
@@ -72,6 +74,24 @@ for (const path of links) {
   assert(file.startsWith(resolve(root)), 'Caminho fora da raiz');
   assert((await stat(file)).isFile(), 'Link interno inválido: ' + path);
 }
+const registryHub = documents.get(registryRoot);
+assert(registryHub && directory.includes('href="' + registryRoot + '"'), 'Referência municipal descoberta no diretório');
+const dataset = JSON.parse(await readFile(join(root,'referencias/municipios/dados/municipios.json'),'utf8'));
+assert.deepEqual(dataset.data, registry, 'Base pública diferente do snapshot normalizado');
+assert.equal(dataset.collectedOn,registryMeta.collectedOn,'Data da base pública');
+const csv = parseCsv(await readFile(join(root,'referencias/municipios/dados/municipios.csv'),'utf8'), registry.length);
+assert.deepEqual(csv,registry.map(({codigo_ibge,municipio,uf})=>({codigo_ibge,municipio,uf})), 'CSV público diferente do cadastro');
+for (const record of registry) {
+  const path = municipalityPath(record.codigo_ibge), html = documents.get(path);
+  assert(html,'Ficha ausente: '+path);
+  assert(html.includes('data-expected="'+record.codigo_ibge+'"'),'Conferência sem código de referência: '+path);
+  assert(html.includes('https://servicodados.ibge.gov.br/api/v1/localidades/municipios/'+record.codigo_ibge),'Fonte individual ausente: '+path);
+  assert(html.includes('datetime="'+registryMeta.collectedOn+'"'),'Data do snapshot ausente: '+path);
+  assert(documents.get(registryStatePath(record.uf))?.includes('href="'+path+'"'),'Ficha ausente na UF: '+path);
+  assert(html.includes('src="/municipios.js"') && html.includes('href="/municipios.css"'),'Recursos da ferramenta ausentes: '+path);
+  const json = JSON.parse(await readFile(join(root,'referencias/municipios/dados/'+record.codigo_ibge+'.json'),'utf8'));
+  assert.deepEqual(json.data,[record],'Exportação individual divergente: '+path);
+}
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
 const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
 assert.equal(listed.length, urls.size, 'Total do sitemap');
@@ -80,3 +100,4 @@ const robots = await readFile(join(root, 'robots.txt'), 'utf8');
 assert(robots.includes('Sitemap: ' + origin + '/sitemap.xml'), 'Sitemap no robots.txt');
 console.log(`${files.length} páginas verificadas: títulos, descrições, H1, canônicas, JSON-LD, WhatsApp, links, imagem social e sitemap.`);
 console.log(`${guides.length} guias verificados: autoria, datas, tabelas, diretório, serviços e âncoras internas.`);
+console.log(`${registry.length} fichas municipais verificadas: fonte, data, código, descoberta por UF e exportação consistente com o snapshot oficial.`);

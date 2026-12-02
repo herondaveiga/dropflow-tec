@@ -1,0 +1,37 @@
+.registry .intro h1 { max-width: 25ch; font-size: clamp(2.1rem, 4.5vw, 3.8rem); }
+.registry .lead { max-width: 64ch; }
+.registry-code { display: block; color: var(--yellow); font-variant-numeric: tabular-nums; }
+.registry-note { font-size: .95rem; max-width: 80ch; }
+.registry-summary, .registry-tools { border: 1px solid var(--border); border-radius: .6rem; padding: clamp(1.1rem, 3vw, 2rem); margin: 2rem 0; background: var(--surface); }
+.registry-summary dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.3rem 2rem; }
+.registry-summary dt { font-size: .9rem; color: var(--muted); }
+.registry-summary dd { margin: .3rem 0 0; font-size: 1.2rem; font-weight: 600; overflow-wrap: anywhere; }
+.registry-tools h2 { font-size: clamp(1.5rem,3vw,2.2rem); }
+.registry-fields { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr) minmax(5rem,.4fr); gap: 1rem; margin: 1.5rem 0; }
+[data-registry-search] .registry-fields { grid-template-columns: minmax(0,2fr) minmax(7rem,1fr); }
+.registry label { display: block; font-weight: 600; }
+.registry input, .registry select, .registry textarea { display: block; width: 100%; min-height: 48px; background: var(--paper); border: 1px solid #85827a; border-radius: .3rem; color: var(--ink); padding: .7rem; margin-top: .4rem; font: inherit; font-size: 1rem; }
+.registry textarea { margin-bottom: 1rem; resize: vertical; }
+.registry button { font: inherit; cursor: pointer; min-height: 48px; }
+.registry button:disabled { opacity: .6; cursor: wait; }
+.registry [hidden] { display: none !important; }
+.registry-result, .registry [data-result] { margin-top: 1.2rem; }
+.registry-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem 2rem; }
+.registry-list li { min-width: 0; }
+.registry-list a { display: block; padding: .65rem 0; line-height: 1.5; overflow-wrap: anywhere; }
+.registry-list span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.registry-state-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); list-style: none; gap: 1rem; padding: 0; }
+.registry-state-list li { border: 1px solid var(--border); padding: 1rem; border-radius: .3rem; }
+.registry-state-list a { display: block; padding-block: .3rem; }
+.registry-state-list span { display: block; color: var(--muted); font-size: .9rem; }
+.registry pre { max-width: 100%; overflow-x: auto; background: var(--paper); padding: 1.2rem; border: 1px solid var(--border); font-size: .95rem; }
+.registry-dictionary > div { margin: 1rem 0; }
+.registry-dictionary dt { font-weight: 700; overflow-wrap: anywhere; }
+.registry-dictionary dd { margin: .3rem 0; color: var(--muted); }
+.registry [data-report] .button { margin-top: 1.4rem; }
+.registry .section p { max-width: 80ch; }
+@media (max-width:760px) {
+  .registry-summary dl, .registry-fields, [data-registry-search] .registry-fields, .registry-list { grid-template-columns: 1fr; }
+  .registry-state-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:420px) { .registry-state-list { grid-template-columns: 1fr; } }

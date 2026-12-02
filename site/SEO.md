@@ -4,6 +4,14 @@ Site: https://dropflow.tec.br/
 
 ## Geração e verificação
 
+Expansão de referência em 02/12/2026: 7.201 páginas geradas. A nova família `/referencias/municipios/` contém 5.571 fichas com códigos IBGE, 27 UFs, um diretório nacional e uma página de método. A finalidade é conferir dados para integrações; não são novas páginas comerciais de automação por cidade. Mantidos os 60 guias e todas as URLs anteriores.
+
+Execute `node --test site/municipality-registry.test.mjs`, `node site/build.mjs` e `node site/check.mjs`. Depois de confirmar a implantação, `node site/check-production.mjs` verifica todo o HTML do sitemap, recursos centrais, amostras de exportação por UF, redirecionamentos e 404. A ferramenta não publica nem altera o ambiente. A consulta completa em produção pode levar vários minutos e usa seis requisições concorrentes.
+
+A base fica em `site/data/ibge-municipios.json`, com procedência em `site/data/ibge-municipios.meta.json`; a integridade é conferida pelo hash no build. Uma atualização deve comparar inclusões, remoções, nomes e UFs com o snapshot anterior antes de substituir os dois arquivos. Não remova fichas ou redirecione códigos extintos sem analisar vigência. Os downloads são gerados a partir da mesma base; os arquivos JS só são carregados nas páginas dessa família. Não há dependência em tempo de execução da disponibilidade da API do IBGE.
+
+O sitemap principal continua um `urlset`, preservando o endereço já enviado ao Search Console. Novas fichas têm canônica própria, links de UF e conteúdo completo em HTML. A busca e a conferência não geram URLs indexáveis adicionais. Planilhas são processadas no navegador; apenas a base pública é carregada do servidor. Testar sucesso, UF e nome divergentes, código inexistente, CSV inválido, erro de carregamento e visualização móvel a cada mudança da ferramenta.
+
 Terceiro lote de 02/12/2026: mais 12 guias em `site/guides-lote-3.mjs`, totalizando 60 guias e 1.601 páginas. Permanecem os endereços e conteúdos dos 48 guias anteriores. O diretório, sete páginas de serviços relacionadas e o sitemap recebem os novos vínculos.
 
 Segundo lote de 02/12/2026: mais 16 guias, com total de 48 guias e 1.589 páginas. O conteúdo adicional fica em `site/guides-lote-2.mjs`; o gerador e as verificações existentes cobrem o novo lote. Os artigos do primeiro lote mantêm conteúdo e data originais.

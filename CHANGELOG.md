@@ -1,5 +1,13 @@
 # Changelog
 
+## Não versionado — 2026-12-02 — Referência municipal e conferência de cadastros
+
+- Criada uma seção de referência para integrações com 5.571 fichas do cadastro oficial do IBGE, 27 diretórios estaduais, consulta nacional e metodologia. Total gerado: 7.201 páginas, preservando as 1.601 URLs anteriores.
+- Implementadas busca por nome/código/UF, identificação de homônimos, conferência individual e de até 500 registros CSV no navegador, com relatório JSON e exportações de referência em CSV/JSON.
+- Incluídos snapshot oficial, procedência, hash e data de coleta. As fichas não representam filiais, clientes ou 5.571 serviços novos; não há garantia de indexação ou posicionamento.
+- Acrescentados testes das regras e validação das fichas, dados exportados e publicação. Adicionados links contextuais no diretório de guias, no guia de importação e no serviço de integração. Home, páginas comerciais municipais e animações preservadas.
+- O projeto continua sem versão numérica identificada. As ferramentas não alteram cadastros nem enviam o conteúdo preenchido ao servidor.
+
 ## Não versionado — 2026-12-02 — Terceiro lote editorial
 
 - Acrescentados 12 guias com exemplos próprios sobre capacidade de APIs, unidades e estados, rastreabilidade, indicadores, concorrência, CSV, formulários, pausa e recuperação.

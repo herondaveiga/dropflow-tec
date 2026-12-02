@@ -1,6 +1,27 @@
 # Plano de expansão editorial da DropFlow
 
-Plano original: 01/12/2026. Atualização em 02/12/2026: terceiro lote implementado no código.
+Plano original: 01/12/2026. Atualização em 02/12/2026: expansão com referência funcional de cadastros municipais.
+
+## Marco de expansão: 7.201 páginas
+
+A quantidade gerada passou de 1.601 para 7.201 páginas. Foram adicionadas 5.571 fichas com dados oficiais do cadastro municipal do IBGE, 27 diretórios por UF, um diretório nacional e uma página de metodologia. O conjunto completo evita um corte arbitrário de municípios para atingir exatamente 5.000. Permanecem 1.500 páginas comerciais municipais, 60 guias e os demais conteúdos anteriores.
+
+Esta é uma mudança de arquitetura em relação à expansão por artigos: a nova família `/referencias/municipios/` serve à identificação e conferência de dados usados em integrações. O valor adicional à reprodução dos dados é funcional: busca sem acentos, associação código/nome/UF, distinção de homônimos, conferência de CSV com até 500 registros e relatório de divergências. Cada ficha fornece os dados específicos, a fonte individual, uma estrutura exportável, os códigos regionais que não devem ser confundidos com o municipal e a consulta dos registros equivalentes.
+
+O snapshot foi obtido diretamente da API do IBGE em 02/12/2026, com 5.571 códigos únicos e 27 UFs, incluindo Boa Esperança do Norte/MT. Fonte, data, transformações e limites estão publicados. Os dados não comprovam demanda comercial ou experiência local. As fichas não substituem os artigos, não inventam filiais e não anunciam uma integração pronta com todo ERP. A nova família pode atrair consultas informativas; o impacto em leads ainda precisa ser medido.
+
+A meta quantitativa está coberta no código. Isso não significa 7.201 páginas indexadas, conformidade garantida por uma métrica ou ausência de queda de posicionamento. A utilidade e a manutenção da ferramenta precisam ser avaliadas junto com o desempenho desta família no Search Console. Não usar aprovação dos testes como prova de qualidade editorial para o Google. O snapshot requer revisão quando a fonte mudar, e os dados de preenchimento nunca são usados para publicação de novas páginas.
+
+### Critérios específicos da nova família
+
+- Uma URL por código oficial, sem versões adicionais por sinônimo, serviço ou grafia.
+- Consulta funcional e dados utilizáveis sem contato comercial obrigatório.
+- Fonte por registro, data de coleta, exportações consistentes e contexto sobre os campos.
+- Distinção explícita entre referência cadastral e atendimento comercial local.
+- Todas as fichas acessíveis por UF e pelo diretório, com HTML estático e URLs canônicas.
+- Validação do cadastro completo, testes de entradas incorretas e verificação da publicação real.
+
+Os lotes abaixo permanecem como histórico. Os saldos para 5.000 registrados neles se referem às etapas anteriores.
 
 ## Execução do terceiro lote
 
