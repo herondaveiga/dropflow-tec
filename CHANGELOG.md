@@ -1,5 +1,13 @@
 # Changelog
 
+## Não versionado — 2026-12-02
+
+- Publicados no código 32 guias práticos com procedimentos, exemplos fictícios, cuidados e roteiros de verificação, além do diretório por tema.
+- Incluídos links na home, nos serviços relacionados e no rodapé, preservando as 1.540 URLs anteriores. O sitemap passa a listar 1.573 páginas.
+- Adicionados autoria institucional, data e dados estruturados de artigo, tabelas acessíveis e navegação por seções.
+- Ampliada a verificação automatizada para artigos, vínculos entre guias e serviços e âncoras internas.
+- Este é o primeiro lote editorial; não representa a conclusão da meta de 5.000 páginas nem garantia de indexação ou posicionamento. O projeto permanece sem versão numérica identificada.
+
 ## Não versionado — 2026-12-01
 
 - Aprofundadas as oito páginas de serviços com fluxos, requisitos, validação e perguntas específicas.

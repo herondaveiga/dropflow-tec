@@ -120,6 +120,27 @@ button:disabled { cursor: default; opacity: .4; }
 .service-workflow li { padding: .6rem 0 .6rem .4rem; }
 .service-workflow li::marker { color: var(--yellow, #ffcb32); font-weight: 700; }
 .service-questions article { max-width: 75ch; padding: 1.2rem 0; border-bottom: 1px solid var(--border); }
+.guide-article { max-width: 54rem; margin-inline: auto; }
+.guide-header h1 { max-width: 24ch; font-size: clamp(2.1rem, 4.5vw, 3.9rem); }
+.guide-header .lead { max-width: 68ch; }
+.guide-byline, .guide-note { font-size: .9rem; color: var(--muted); }
+.guide-topics { display: flex; flex-wrap: wrap; gap: .65rem; margin-bottom: 2rem; }
+.guide-topics a { padding: .7rem 1rem; border: 1px solid var(--border); border-radius: .4rem; }
+.guide-toc { background: var(--surface); border-left: 2px solid var(--yellow); padding: 1.5rem; }
+.guide-toc ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; padding: 0; }
+.guide-toc a { display: inline-flex; align-items: center; min-height: 44px; }
+.guide-section { margin-top: 3rem; scroll-margin-top: 1rem; }
+.guide-section h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 1rem; }
+.guide-section p, .guide-section li { line-height: 1.8; }
+.guide-caution { padding: 1.5rem; border: 1px solid var(--border); border-radius: .4rem; }
+.guide-table-scroll { max-width: 100%; overflow-x: auto; }
+.guide-table-scroll table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.guide-table-scroll caption { text-align: left; color: var(--muted); padding-bottom: 1rem; }
+.guide-table-scroll th, .guide-table-scroll td { padding: .9rem; text-align: left; vertical-align: top; border: 1px solid var(--border); min-width: 10rem; }
+.guide-table-scroll thead th { color: var(--yellow); background: var(--surface); }
+.guide-table-scroll tbody th { font-weight: 600; }
+.guide-sources { padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.guide-cards h3 { font-size: 1.3rem; }
 .header { position: relative; }
 .intro h1 { max-width: 18ch; }
 .intro .lead { max-width: 55ch; }

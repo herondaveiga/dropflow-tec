@@ -1,6 +1,12 @@
 # Plano de expansão editorial da DropFlow
 
-Data: 01/12/2026. Status: planejamento; não altera o site publicado.
+Plano original: 01/12/2026. Atualização em 02/12/2026: primeiro lote implementado no código.
+
+## Execução do primeiro lote
+
+Foram implementados os 32 guias propostos e o diretório `/guias/`, com conteúdo próprio por tarefa, exemplos fictícios identificados e vínculos com os serviços. A base gerada passa de 1.540 para 1.573 páginas, preservando todos os endereços anteriores. Faltam 3.427 páginas para a meta de 5.000; elas não foram geradas automaticamente nem estão sendo apresentadas como pautas comprovadas.
+
+As referências técnicas utilizadas incluem documentação de n8n, Meta, Google Analytics e OWASP. Os roteiros de verificação publicados são orientações para implantação, não relatos de testes em clientes. O efeito sobre indexação, tráfego e conversões exige acompanhamento posterior. O planejamento abaixo registra a base e os critérios originais.
 
 ## Objetivo e limite da proposta
 

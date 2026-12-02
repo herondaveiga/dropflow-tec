@@ -5,6 +5,10 @@ import { fileURLToPath } from 'node:url';
 import { cities as localCities, services } from './content.mjs';
 import { municipalContent } from './municipal-content.mjs';
 import { serviceGuides } from './service-guides.mjs';
+import { guides, guideTopics, guideDate } from './guides.mjs';
+import { guidePath, guideCards, guideDirectory, guideArticle, validateGuides } from './guide-pages.mjs';
+
+validateGuides(services);
 
 const { states, municipalities } = JSON.parse(await readFile(new URL('./municipalities.json', import.meta.url), 'utf8'));
 const cities = municipalities.map((row) => {
@@ -48,7 +52,9 @@ const closing = `<section class="closing"><div><h2>Qual processo precisa funcion
   <a class="button" href="/contato/">Pedir diagnóstico</a></section>`;
 
 function addPage(path, title, description, body, parents = [], schema = []) {
+  if (pages.has(path)) throw new Error('URL repetida: ' + path);
   const canonical = origin + path;
+  const article = schema.find(item => item['@type'] === 'Article');
   const crumbs = path === '/' ? [] : [['Início', '/'], ...parents, [title, path]];
   const breadcrumbs = crumbs.length ? '<nav class="crumbs" aria-label="Caminho da página">' +
     crumbs.map(([label, url], index) => index === crumbs.length - 1
@@ -71,7 +77,7 @@ function addPage(path, title, description, body, parents = [], schema = []) {
   <title>${escape(title)} | DropFlow</title>
   <meta name="description" content="${escape(description)}">
   <link rel="canonical" href="${canonical}">
-  <meta property="og:locale" content="pt_BR"><meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR"><meta property="og:type" content="${article ? 'article' : 'website'}">
   <meta property="og:title" content="${escape(title)} | DropFlow">
   <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}">
   <meta property="og:site_name" content="DropFlow"><meta property="og:image" content="${origin}/images/fluxo-inteligente.webp">
@@ -96,7 +102,7 @@ function addPage(path, title, description, body, parents = [], schema = []) {
   </div></header>`}
   <main id="conteudo"${path === '/' ? '' : ' class="wrap"'}>${breadcrumbs}${body}</main>
   <footer class="footer"><div class="wrap footer-row"><a class="brand" href="/"><span class="mark" aria-hidden="true">↗</span>Drop<span>Flow</span></a>
-    <nav aria-label="Links do rodapé"><a href="/sobre/">Sobre a DropFlow</a><a href="/servicos/">Serviços</a><a href="/cidades/">Áreas atendidas</a><a href="/contato/">Contato</a><a href="https://dropflow.com.br/">DropFlow institucional</a></nav></div></footer>
+    <nav aria-label="Links do rodapé"><a href="/sobre/">Sobre a DropFlow</a><a href="/servicos/">Serviços</a><a href="/guias/">Guias práticos</a><a href="/cidades/">Áreas atendidas</a><a href="/contato/">Contato</a><a href="https://dropflow.com.br/">DropFlow institucional</a></nav></div></footer>
   <a class="whatsapp-float" href="${contact}" aria-label="Conversar no WhatsApp com a DropFlow">${whatsappIcon}</a>
 </body></html>`);
 }
@@ -121,8 +127,25 @@ for (const service of services) {
     <div class="panel"><h2>O que avaliamos no diagnóstico</h2><p>${service.scope}</p></div></section>
     <section class="section split"><div><h2>O que precisa estar disponível</h2><p>${escape(guide.requirements)}</p></div><div><h2>Como validar a implantação</h2><p>${escape(guide.validation)}</p></div></section>
     <section class="section service-questions"><h2>Perguntas sobre ${escape(service.name.toLowerCase())}</h2>${guide.questions.map(([question, answer]) => '<article><h3>' + escape(question) + '</h3><p>' + escape(answer) + '</p></article>').join('')}</section>
+    <section class="section"><h2>Guias para planejar este projeto</h2>${guideCards(guides.filter(item => item.service === service.slug))}</section>
     <section class="section"><h2>Serviços relacionados</h2>${serviceCards(related)}</section>` + closing,
     [['Serviços', '/servicos/']], [{ '@type': 'Service', name: service.name, description: service.description, provider: { '@id': org['@id'] } }]);
+}
+
+addPage('/guias/', 'Guias de automação, integração, IA e dados',
+  'Planeje processos com guias práticos da DropFlow: atendimento, integrações, agentes de IA, indicadores, portais e implantação de sistemas.',
+  guideDirectory(), [], [{ '@type': 'CollectionPage', '@id': origin + '/guias/#pagina', name: 'Guias práticos da DropFlow' }]);
+
+for (const guide of guides) {
+  const service = services.find(item => item.slug === guide.service);
+  addPage(guidePath(guide), guide.title, guide.description, guideArticle(guide, service, contact), [['Guias', '/guias/']], [{
+    '@type': 'Article', '@id': origin + guidePath(guide) + '#artigo',
+    headline: guide.title, description: guide.description, articleSection: guideTopics[guide.topic],
+    datePublished: guideDate, dateModified: guideDate, inLanguage: 'pt-BR',
+    author: { '@id': org['@id'] }, publisher: { '@id': org['@id'] },
+    mainEntityOfPage: { '@id': origin + guidePath(guide) + '#pagina' },
+    image: origin + '/images/fluxo-inteligente.webp'
+  }]);
 }
 
 const cityIndex = [['Cidades', '/cidades/']];
