@@ -4,6 +4,8 @@ Site: https://dropflow.tec.br/
 
 ## Geração e verificação
 
+Terceiro lote de 02/12/2026: mais 12 guias em `site/guides-lote-3.mjs`, totalizando 60 guias e 1.601 páginas. Permanecem os endereços e conteúdos dos 48 guias anteriores. O diretório, sete páginas de serviços relacionadas e o sitemap recebem os novos vínculos.
+
 Segundo lote de 02/12/2026: mais 16 guias, com total de 48 guias e 1.589 páginas. O conteúdo adicional fica em `site/guides-lote-2.mjs`; o gerador e as verificações existentes cobrem o novo lote. Os artigos do primeiro lote mantêm conteúdo e data originais.
 
 Em 02/12/2026, o primeiro lote editorial acrescenta 32 guias e um diretório, totalizando 1.573 páginas. Os arquivos `site/guides.mjs` e `site/guide-pages.mjs` definem conteúdo e apresentação. A validação inclui autoria, data, tabelas acessíveis, âncoras e links entre guias e serviços. A expansão restante segue os critérios de `site/EXPANSAO-SEO.md`.

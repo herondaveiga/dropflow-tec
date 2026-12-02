@@ -1,6 +1,29 @@
 # Plano de expansão editorial da DropFlow
 
-Plano original: 01/12/2026. Atualização em 02/12/2026: segundo lote implementado no código.
+Plano original: 01/12/2026. Atualização em 02/12/2026: terceiro lote implementado no código.
+
+## Execução do terceiro lote
+
+Acrescentados 12 guias em `site/guides-lote-3.mjs`, totalizando 60 guias e 1.601 páginas. Faltam 3.399 páginas para a meta quantitativa. O segundo lote foi publicado no commit `ff412e9`, com conferência de conteúdo em produção.
+
+| Nova tarefa | Entrega específica |
+| --- | --- |
+| Dimensionar integração com limite de API | Orçamento de chamadas e capacidade por pedido, sem contornar limites |
+| Converter unidades entre sistemas | Caixa, unidade e preço; exemplo de estoque incorreto apesar de total financeiro correto |
+| Mapear status | Semântica dos estados e tratamento explícito do desconhecido |
+| Rastrear operações com logs | Identificador de correlação, tentativas e minimização de dados |
+| Evitar dupla contagem | Grão de dados e multiplicação de linhas ao cruzar itens com pagamentos |
+| Calcular ticket médio | Denominador por pedido e média consolidada ponderada |
+| Medir tempo por etapa | Permanência acumulada, retorno de etapa e itens ainda abertos |
+| Evitar sobrescrita simultânea | Controle de versão e resolução de conflito entre edições |
+| Exportar CSV | Risco de fórmulas, distinção de destinos e reabertura do arquivo |
+| Escrever erros em formulários | Recuperação do usuário, foco e confirmação real do recebimento |
+| Pausar automações | Entrada, execução, efeitos externos e retomada das pendências |
+| Ensaiar restauração | Ambiente isolado, integridade e limites do tempo observado |
+
+Os exemplos são fictícios e não descrevem recursos contratados ou resultados de clientes. Foram consultadas referências oficiais de n8n, RFC 6585, W3C e OWASP. A triagem dos endereços dos sitemaps institucionais (741 artigos e seis páginas) ajuda a identificar sobreposição, mas não substitui a análise integral dos textos ou pesquisa de demanda.
+
+Na consulta de 02/12/2026, o Search Console ainda mostrava 52 páginas indexadas e 154 rastreadas, mas não indexadas, com relatório atualizado em 26/11/2026. O desempenho disponível para 18/11 a 30/11 tinha 18 impressões e um clique. Esses dados antecedem os lotes publicados em 02/12 e não permitem atribuir ganhos ou perdas a eles. O volume é insuficiente para validar demanda comercial por pauta. Não houve remoção de URLs antigas nem geração de combinações artificiais por município.
 
 ## Execução do segundo lote
 

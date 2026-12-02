@@ -1,5 +1,6 @@
 // Guias editoriais independentes. Não gerar combinações de cidades ou sinônimos.
 import { secondBatchGuides } from './guides-lote-2.mjs';
+import { thirdBatchGuides } from './guides-lote-3.mjs';
 export const guideDate = '2026-12-02';
 export const guideTopics = {
   atendimento: 'Atendimento e vendas', integracoes: 'Integrações e automação',
@@ -7,6 +8,11 @@ export const guideTopics = {
   implantacao: 'Implantação e evolução'
 };
 export const guideSources = {
+  limits: ['n8n: tratamento de limites de requisição', 'https://docs.n8n.io/integrations/builtin/handle-rate-limits.md'],
+  http429: ['IETF: código HTTP 429', 'https://www.rfc-editor.org/rfc/rfc6585.html#section-4'],
+  logging: ['OWASP: registro de eventos e proteção de logs', 'https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html'],
+  formFeedback: ['W3C WAI: notificações em formulários', 'https://www.w3.org/WAI/tutorials/forms/notifications/'],
+  csv: ['OWASP: injeção de fórmulas em CSV', 'https://owasp.org/www-community/attacks/CSV_Injection'],
   signature: ['GitHub: validação de entregas de webhook', 'https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries'],
   pagination: ['n8n: paginação no nó HTTP Request', 'https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/'],
   uploads: ['OWASP: cuidados no recebimento de arquivos', 'https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html'],
@@ -371,5 +377,6 @@ export const guides = [
     caution: 'As onze horas do exemplo não são automaticamente elimináveis. Parte pode continuar em conferência, exceções e manutenção. Redução de tempo também não equivale, por si só, a economia financeira ou aumento de receita.',
     checks: ['Confira se o tempo de correção não foi contado também no tempo inicial.', 'Compare períodos de volume semelhante e registre mudanças na equipe ou no processo.', 'Inclua o trabalho de supervisão da automação na medição posterior.']
   },
-  ...secondBatchGuides
+  ...secondBatchGuides,
+  ...thirdBatchGuides
 ];

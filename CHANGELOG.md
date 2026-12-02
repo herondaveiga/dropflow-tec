@@ -1,5 +1,12 @@
 # Changelog
 
+## Não versionado — 2026-12-02 — Terceiro lote editorial
+
+- Acrescentados 12 guias com exemplos próprios sobre capacidade de APIs, unidades e estados, rastreabilidade, indicadores, concorrência, CSV, formulários, pausa e recuperação.
+- Biblioteca ampliada de 48 para 60 guias e site de 1.589 para 1.601 páginas; atualizados diretório, links nos serviços e sitemap.
+- Preservados os artigos anteriores, URLs, layout e animações. As referências técnicas incluem n8n, RFC 6585, W3C e OWASP.
+- O projeto permanece sem versão numérica identificada. Ainda faltam 3.399 páginas para a meta de 5.000; publicação não garante indexação ou posicionamento.
+
 ## Não versionado — 2026-12-02 — Segundo lote editorial
 
 - Acrescentados 16 guias sobre integridade de integrações, aprovação e transição comercial, indicadores, IA, anexos, homologação e revogação de acessos.
