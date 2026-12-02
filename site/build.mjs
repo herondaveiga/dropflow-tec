@@ -1,4 +1,5 @@
 import { homePage } from './home.mjs';
+import { commercialContent } from './commercial-content.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -84,6 +85,7 @@ function addPage(path, title, description, body, parents = [], schema = [], regi
   <meta property="og:site_name" content="DropFlow"><meta property="og:image" content="${origin}/images/fluxo-inteligente.webp">
   <meta property="og:image:alt" content="Ilustração de tecnologia e fluxos digitais da DropFlow">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/analytics.css"><script defer src="/analytics.js"></script>
   <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/design.css">${registryAssets ? '<link rel="stylesheet" href="/municipios.css"><script type="module" src="/municipios.js"></script>' : ''}
   <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>
 </head>
@@ -104,6 +106,8 @@ function addPage(path, title, description, body, parents = [], schema = [], regi
   <main id="conteudo"${path === '/' ? '' : ' class="wrap"'}>${breadcrumbs}${body}</main>
   <footer class="footer"><div class="wrap footer-row"><a class="brand" href="/"><span class="mark" aria-hidden="true">↗</span>Drop<span>Flow</span></a>
     <nav aria-label="Links do rodapé"><a href="/sobre/">Sobre a DropFlow</a><a href="/servicos/">Serviços</a><a href="/guias/">Guias práticos</a><a href="/cidades/">Áreas atendidas</a><a href="/contato/">Contato</a><a href="https://dropflow.com.br/">DropFlow institucional</a></nav></div></footer>
+  <div class="wrap"><p><a href="/privacidade/">Privacidade e métricas</a> · <button type="button" class="analytics-settings" data-analytics-settings>Preferências de métricas</button></p></div>
+  <aside class="analytics-consent" data-analytics-consent aria-label="Preferências de métricas" hidden><p>Podemos usar o Google Analytics para entender a navegação e os cliques de contato? As ferramentas de consulta funcionam com qualquer escolha. <a href="/privacidade/">Saiba o que é medido</a>.</p><div><button type="button" data-analytics-reject>Recusar métricas</button><button type="button" data-analytics-accept>Aceitar métricas</button></div></aside>
   <a class="whatsapp-float" href="${contact}" aria-label="Conversar no WhatsApp com a DropFlow">${whatsappIcon}</a>
 </body></html>`);
 }
@@ -124,7 +128,7 @@ for (const service of services) {
   const guide = serviceGuides[service.slug];
   addPage(servicePath(service), service.name, service.description,
     intro(service.name, service.description, '<div class="actions"><a class="button" href="' + contact + '?text=' + encodeURIComponent('Olá! Quero conversar sobre ' + service.name.toLowerCase() + ' na minha empresa.') + '">' + whatsappIcon + ' Conversar sobre esta solução</a></div>') +
-    '<section class="service-practice"><p class="eyebrow">Como funciona na prática</p><h2>' + escape(service.examples[0]) + '</h2><p>' + escape(guide.problem) + '</p><ol class="service-workflow">' + guide.workflow.map((step) => '<li>' + escape(step) + '</li>').join('') + '</ol></section>' + `<section class="section split"><div><h2>O que pode entrar no projeto</h2>${list(service.examples)}</div>
+    commercialContent(service.slug) + '<section class="service-practice"><p class="eyebrow">Como funciona na prática</p><h2>' + escape(service.examples[0]) + '</h2><p>' + escape(guide.problem) + '</p><ol class="service-workflow">' + guide.workflow.map((step) => '<li>' + escape(step) + '</li>').join('') + '</ol></section>' + `<section class="section split"><div><h2>O que pode entrar no projeto</h2>${list(service.examples)}</div>
     <div class="panel"><h2>O que avaliamos no diagnóstico</h2><p>${service.scope}</p></div></section>
     <section class="section split"><div><h2>O que precisa estar disponível</h2><p>${escape(guide.requirements)}</p></div><div><h2>Como validar a implantação</h2><p>${escape(guide.validation)}</p></div></section>
     <section class="section service-questions"><h2>Perguntas sobre ${escape(service.name.toLowerCase())}</h2>${guide.questions.map(([question, answer]) => '<article><h3>' + escape(question) + '</h3><p>' + escape(answer) + '</p></article>').join('')}</section>
@@ -209,6 +213,11 @@ addPage('/sobre/', 'Sobre a DropFlow: automação, sistemas e IA',
   `<section class="section split"><div><h2>O que a DropFlow faz</h2><p>Os projetos podem conectar ERP, CRM e WhatsApp, organizar rotinas operacionais, implementar agentes de IA e desenvolver sistemas, sites, portais e painéis de dados. Cada solução depende das ferramentas existentes e das regras do processo.</p><p><a href="/servicos/">Conheça os serviços e seus requisitos</a>.</p></div><div class="panel"><h2>CRMWhats e canais oficiais</h2><p>O CRMWhats é um produto da DropFlow para organizar o atendimento comercial pelo WhatsApp. Conheça a apresentação do produto, os recursos e as condições pelo canal oficial.</p><p><a href="https://dropflow.com.br/crmwhats/">Conhecer o CRMWhats</a> · <a href="https://dropflow.com.br/">Site institucional DropFlow</a></p></div></section>
   <section class="section"><h2>Como começa um projeto</h2><ol class="service-workflow"><li>Apresente um processo real, as ferramentas utilizadas e os pontos que exigem retrabalho.</li><li>Defina com a equipe o escopo, as dependências de integração e os critérios de validação.</li><li>Avalie uma entrega delimitada antes de ampliar a solução para outras rotinas.</li></ol><p>O diagnóstico pode começar on-line. As páginas de municípios apresentam contexto estatístico e possibilidades de aplicação; não indicam a existência de filiais ou clientes naquela localidade.</p></section>
   <section class="section"><h2>Fale com a DropFlow</h2><p>WhatsApp: <a href="${contact}">(47) 99767-6672</a><br>E-mail: <a href="mailto:contato@dropflow.com.br">contato@dropflow.com.br</a></p><p><a href="/contato/">Conte sobre seu projeto</a>.</p></section>`);
+
+addPage('/privacidade/', 'Privacidade e métricas de navegação',
+  'Entenda as métricas opcionais do site DropFlow TEC, como alterar sua escolha e como são tratados os dados das ferramentas municipais.',
+  intro('Você escolhe se permite métricas', 'A navegação e as ferramentas do site funcionam mesmo quando você recusa o Google Analytics.') +
+  `<section class="section"><h2>O que medimos quando você aceita</h2><p>O Google Analytics recebe a página visitada, o grupo de conteúdo, interações manuais com a demonstração e cliques de contato no WhatsApp. O serviço também processa informações técnicas da visita, como navegador e dispositivo. Os cliques indicam intenção de contato, não comprovam mensagem enviada ou venda.</p><p>O código de mensuração utiliza a URL canônica, sem os parâmetros da consulta ou o fragmento. O endereço de origem é reduzido ao domínio. Não enviamos o texto da mensagem do WhatsApp, os campos de consulta municipal nem o conteúdo dos arquivos CSV para o Analytics.</p><h2>Cookies e preferências</h2><p>O script do Google só é carregado após aceitar. A escolha fica salva neste navegador; os cookies analíticos desta implantação têm duração configurada de até 180 dias. Use “Preferências de métricas”, no final de qualquer página, para mudar sua escolha. Ao recusar depois de aceitar, o site desativa a coleta e remove os cookies analíticos desta implantação no navegador. Isso não apaga dados já processados pelo Google.</p><p>A coleta para personalização de anúncios e Google Signals está desativada nesta implantação. Consulte também <a href="https://policies.google.com/privacy?hl=pt-BR">a política de privacidade do Google</a>.</p><h2>Consulta municipal e contato</h2><p>A conferência individual e de arquivos CSV ocorre no seu navegador. O conteúdo preenchido não é enviado por essas ferramentas ao servidor. Ao abrir o WhatsApp ou enviar um e-mail, os dados que você fornecer serão tratados pelo respectivo canal para conduzir o atendimento.</p><h2>Fale com a DropFlow</h2><p>Para dúvidas sobre os dados e sua escolha, escreva para <a href="mailto:contato@dropflow.com.br">contato@dropflow.com.br</a>. Este aviso descreve a mensuração implementada neste site.</p></section>`);
 
 async function write(relativePath, content) {
   const file = fileURLToPath(new URL('../website/' + relativePath, import.meta.url));

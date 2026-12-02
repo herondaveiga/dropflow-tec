@@ -37,3 +37,11 @@ Em 01/12/2026, foram configurados no painel da aplicação: redirecionamento HTT
 Dados estruturados descrevem somente informações públicas verificáveis. Não adicionar avaliações, resultados, endereços de filiais ou certificações sem comprovação. Não é necessário um arquivo especial para aparecer nos recursos de IA do Google.
 
 Nenhuma correção técnica garante primeira página, indexação ou citações por assistentes de IA. Acompanhamento, autoridade e conteúdo útil fazem parte do trabalho contínuo.
+
+## Atualização de 02/12/2026 — mensuração e avaliação comercial
+
+A pendência anterior de identificação GA4 foi resolvida: propriedade própria do `.tec.br`, fluxo e evento de intenção de contato configurados. A implementação e suas limitações estão em `MENSURACAO.md`; o mapa de palavras-chave, análise qualitativa dos concorrentes, segmentação e linha de base estão em `PESQUISA-SEO-COMERCIAL.md`. Não há histórico de conversão anterior à instalação.
+
+O Search Console já processou as 7.201 URLs do sitemap anterior, mas o relatório de indexação ainda tem referência de 26/11. O aviso explicativo de métricas acrescenta uma página, totalizando 7.202. Casos reais autorizados e medição de vendas no CRM continuam dependentes de evidência e definição operacional.
+
+A geração da configuração Nginx para redirecionar o host técnico foi bloqueada pela revisão automática por sobrescrever a configuração de produção sem backup verificado. A ação foi cancelada e nenhum redirecionamento desse host foi aplicado. HTTPS e www existentes permanecem configurados.

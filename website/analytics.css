@@ -1,0 +1,10 @@
+.analytics-consent[hidden] { display:none; }
+.analytics-consent { position:fixed; z-index:1000; left:20px; bottom:20px; width:min(440px,calc(100% - 100px)); padding:20px; color:#f5f4ed; background:#20201c; border:1px solid #777466; border-radius:8px; box-shadow:0 8px 32px #0005; font:14px/1.5 system-ui,sans-serif; }
+.analytics-consent p { margin:0 0 12px; }
+.analytics-consent a { color:#ffcb32; text-decoration:underline; }
+.analytics-consent div { display:flex; gap:10px; flex-wrap:wrap; }
+.analytics-consent button { padding:10px 14px; border:1px solid #999; border-radius:5px; color:inherit; background:transparent; cursor:pointer; font:inherit; }
+.analytics-consent button[data-analytics-accept] { background:#ffcb32; color:#151515; border-color:#ffcb32; }
+.analytics-consent button:focus-visible,.analytics-settings:focus-visible { outline:3px solid #ffcb32; outline-offset:3px; }
+.analytics-settings { border:0; background:none; color:inherit; font:inherit; padding:0; cursor:pointer; text-decoration:underline; }
+@media(max-width:480px) { .analytics-consent { left:12px; bottom:100px; width:calc(100% - 24px); box-sizing:border-box; padding:16px; } }

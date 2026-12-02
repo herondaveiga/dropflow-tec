@@ -1,5 +1,13 @@
 # Changelog
 
+## Não versionado — 2026-12-02 — Mensuração e intenção comercial
+
+- Criada propriedade GA4 exclusiva do domínio `.tec.br`, com evento principal de intenção de contato e dimensão da posição do botão.
+- Implementada mensuração opcional, preferências e aviso explicativo. URLs e origem são minimizadas; dados das consultas municipais e mensagens não entram nos eventos.
+- Reforçadas quatro páginas de serviços com critérios de contratação, dependências, investimento e preparação. Registrada pesquisa qualitativa de concorrentes, palavras-chave e plano de avaliação por família de conteúdo.
+- Acrescentados seis testes de mensuração e preservadas as URLs, ferramentas e animações existentes. Total gerado passa a 7.202 páginas com o aviso de privacidade.
+- Projeto permanece sem versão numérica. O redirecionamento do hostname técnico não foi aplicado: a confirmação de geração Nginx foi bloqueada pela revisão automática; configuração de produção preservada.
+
 ## Não versionado — 2026-12-02 — Referência municipal e conferência de cadastros
 
 - Criada uma seção de referência para integrações com 5.571 fichas do cadastro oficial do IBGE, 27 diretórios estaduais, consulta nacional e metodologia. Total gerado: 7.201 páginas, preservando as 1.601 URLs anteriores.

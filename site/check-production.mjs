@@ -7,7 +7,7 @@ const sitemap = await readFile(new URL('../website/sitemap.xml',import.meta.url)
 const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]).pathname);
 const sampleCodes = [...new Set([...new Map(registry.map(r=>[r.uf,r.codigo_ibge])).values(), '5101837','3550308','4218202'])];
 const paths = [...pages,'/sitemap.xml','/robots.txt','/styles.css','/design.css','/motion.js','/municipios.css','/municipios.js','/municipios-core.js',
-  '/referencias/municipios/dados/municipios.json','/referencias/municipios/dados/municipios.csv',
+  '/analytics.js','/analytics.css','/referencias/municipios/dados/municipios.json','/referencias/municipios/dados/municipios.csv',
   ...sampleCodes.flatMap(code=>['json','csv'].map(ext=>`/referencias/municipios/dados/${code}.${ext}`))];
 let next=0, checked=0, recovered=0;
 const failures=[];
