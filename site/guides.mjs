@@ -1,4 +1,5 @@
 // Guias editoriais independentes. Não gerar combinações de cidades ou sinônimos.
+import { secondBatchGuides } from './guides-lote-2.mjs';
 export const guideDate = '2026-12-02';
 export const guideTopics = {
   atendimento: 'Atendimento e vendas', integracoes: 'Integrações e automação',
@@ -6,6 +7,9 @@ export const guideTopics = {
   implantacao: 'Implantação e evolução'
 };
 export const guideSources = {
+  signature: ['GitHub: validação de entregas de webhook', 'https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries'],
+  pagination: ['n8n: paginação no nó HTTP Request', 'https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/'],
+  uploads: ['OWASP: cuidados no recebimento de arquivos', 'https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html'],
   utm: ['Google Analytics: parâmetros de campanha', 'https://support.google.com/analytics/answer/10917952?hl=pt-BR'],
   meta: ['Meta: parâmetros da API de Conversões', 'https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters'],
   dedup: ['Meta: deduplicação de eventos', 'https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events'],
@@ -366,5 +370,6 @@ export const guides = [
     example: { caption: 'Cálculo fictício de esforço mensal; não é promessa de economia', headers: ['Atividade', 'Premissa', 'Tempo'], rows: [['Registro inicial', '120 solicitações × 4 minutos', '480 minutos'], ['Correção', '30 ocorrências × 6 minutos adicionais', '180 minutos'], ['Total observado', '480 + 180', '660 minutos = 11 horas']] },
     caution: 'As onze horas do exemplo não são automaticamente elimináveis. Parte pode continuar em conferência, exceções e manutenção. Redução de tempo também não equivale, por si só, a economia financeira ou aumento de receita.',
     checks: ['Confira se o tempo de correção não foi contado também no tempo inicial.', 'Compare períodos de volume semelhante e registre mudanças na equipe ou no processo.', 'Inclua o trabalho de supervisão da automação na medição posterior.']
-  }
+  },
+  ...secondBatchGuides
 ];

@@ -1,6 +1,33 @@
 # Plano de expansão editorial da DropFlow
 
-Plano original: 01/12/2026. Atualização em 02/12/2026: primeiro lote implementado no código.
+Plano original: 01/12/2026. Atualização em 02/12/2026: segundo lote implementado no código.
+
+## Execução do segundo lote
+
+Acrescentados 16 guias em `site/guides-lote-2.mjs`, totalizando 48 guias e 1.589 páginas. Faltam 3.411 páginas para a meta quantitativa. O primeiro lote foi publicado no commit `c7a8580`, com validação HTTP e comparação de conteúdo em produção.
+
+A seleção deste lote comparou os 32 guias locais e os endereços dos sitemaps públicos de artigos e páginas do domínio institucional: 741 artigos e seis páginas na consulta de 02/12/2026. Essa triagem de títulos e URLs não equivale a uma auditoria integral dos textos nem a uma medição de demanda. Os temas amplos de aprovação humana já aparecem no institucional; aqui, o recorte é a aprovação de desconto vinculada à versão da proposta. Não foram criadas variações por cidade ou sinônimo.
+
+| Nova tarefa | Entrega específica |
+| --- | --- |
+| Validar assinatura de webhook | Matriz de autenticação, adulteração e repetição; referência oficial do GitHub |
+| Percorrer API paginada | Controle de término, cursor repetido e exemplo de 230 registros; referência do n8n |
+| Definir sincronização incremental | Marco de conclusão, empate de horário e pendência durável |
+| Tratar eventos fora de ordem | Versões por entidade e transições de correção |
+| Conciliar pedidos entre ERP e CRM | Classificação de ausências e divergências por pedido |
+| Mostrar atualização de dashboards | Separação entre consulta, carga concluída e período dos dados |
+| Calcular conversão por coorte | Numerador, denominador e maturidade da janela de observação |
+| Sincronizar cancelamento de pedido | Cancelamento parcial e confirmação independente dos efeitos |
+| Aprovar descontos | Alçadas, limites e invalidação por mudança da proposta |
+| Passar vendas para implantação | Aceite de recebimento, escopo e dependências pendentes |
+| Receber anexos em portais | Recebimento, validação e acesso ao arquivo; referência da OWASP |
+| Classificar solicitações com IA | Casos ambíguos, múltiplos assuntos e revisão por categoria |
+| Preservar contexto de IA | Isolamento de conversas e concorrência com atendimento humano |
+| Validar extração de documentos | Evidência por campo, coerência aritmética e prévia de gravação |
+| Homologar automações | Matriz de requisito, cenário, resultado e evidência |
+| Revogar acessos | Sessões, delegações, redistribuição e preservação de autoria |
+
+São roteiros de projeto com dados fictícios, não recursos adicionais anunciados para o CRMWhats nem casos de clientes. As métricas de indexação do primeiro lote não foram usadas para alegar melhora: a publicação ocorreu no mesmo dia e ainda não há uma janela posterior comparável.
 
 ## Execução do primeiro lote
 

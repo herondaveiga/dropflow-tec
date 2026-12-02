@@ -1,5 +1,12 @@
 # Changelog
 
+## Não versionado — 2026-12-02 — Segundo lote editorial
+
+- Acrescentados 16 guias sobre integridade de integrações, aprovação e transição comercial, indicadores, IA, anexos, homologação e revogação de acessos.
+- Biblioteca ampliada de 32 para 48 guias, com exemplos fictícios e critérios de conferência específicos; total do site ampliado de 1.573 para 1.589 páginas.
+- Atualizados o diretório, os vínculos com serviços e o sitemap. Preservados os artigos anteriores, endereços, layout e animações.
+- O projeto permanece sem versão numérica identificada. A meta de 5.000 páginas ainda não foi atingida; não há garantia de indexação ou posicionamento.
+
 ## Não versionado — 2026-12-02
 
 - Publicados no código 32 guias práticos com procedimentos, exemplos fictícios, cuidados e roteiros de verificação, além do diretório por tema.
