@@ -1,0 +1,25 @@
+# SEO e publicação
+
+Site: https://dropflow.tec.br/
+
+## Geração e verificação
+
+Execute `node site/build.mjs` e `node site/check.mjs` na raiz do repositório. O primeiro comando gera o HTML e o sitemap; o segundo valida todas as páginas geradas. O site utiliza Node com suporte a `Map.groupBy`.
+
+A aplicação DropFlow - TEC no projeto Websites / production do Coolify publica a pasta `/website` da branch `main`, usando o servidor estático nginx:alpine. A implantação utiliza os arquivos gerados que foram enviados ao Git. Não basta alterar os arquivos de `site/` sem gerar novamente.
+
+Em 01/12/2026, foram configurados no painel da aplicação: redirecionamento HTTP para HTTPS habilitado, tipo Permanent e direção www para non-www. Antes, o tipo era Temporary e a direção não tinha redirecionamento. Para recuperar somente essas configurações, esses são os valores anteriores; o rollback do conteúdo é independente e pode ser feito revertendo o commit correspondente.
+
+## Evidências e pendências em 01/12/2026
+
+- O Search Console da propriedade de domínio informa 52 páginas indexadas e 154 rastreadas, mas não indexadas no momento. São dados do relatório disponível, não uma contagem em tempo real das 1.540 URLs publicadas.
+- O sitemap já estava processado, com 1.539 URLs encontradas e última leitura em 29/11/2026. A atualização inclui a página `/sobre/`.
+- Não havia dados suficientes de Core Web Vitals no relatório consultado. Isso não significa aprovação ou reprovação de desempenho.
+- As páginas municipais usam dados do Censo 2022 e indicadores econômicos de 2021. Há três perfis operacionais e poucas exceções locais. Não se deve apresentar esse conteúdo como estudo exclusivo de cada município, presença física ou caso real.
+- A diferenciação editorial local continua pendente: incorporar casos autorizados, processos reais e perguntas efetivamente atendidas; priorizar localidades com atuação comprovável. A avaliação de consolidação de páginas precisa considerar desempenho e indexação por URL, preservando as que já têm utilidade.
+- GA4/GTM não foi instalado: não existe um identificador de propriedade confirmado no projeto. A medição de conversões exige uma configuração real, sem inventar identificadores.
+- O domínio técnico do Coolify mantém a URL canônica apontando ao domínio público. O redirecionamento desse host para o principal ainda deve ser configurado e validado separadamente.
+
+Dados estruturados descrevem somente informações públicas verificáveis. Não adicionar avaliações, resultados, endereços de filiais ou certificações sem comprovação. Não é necessário um arquivo especial para aparecer nos recursos de IA do Google.
+
+Nenhuma correção técnica garante primeira página, indexação ou citações por assistentes de IA. Acompanhamento, autoridade e conteúdo útil fazem parte do trabalho contínuo.

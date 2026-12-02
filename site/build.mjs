@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cities as localCities, services } from './content.mjs';
 import { municipalContent } from './municipal-content.mjs';
+import { serviceGuides } from './service-guides.mjs';
 
 const { states, municipalities } = JSON.parse(await readFile(new URL('./municipalities.json', import.meta.url), 'utf8'));
 const cities = municipalities.map((row) => {
@@ -22,7 +23,13 @@ const pages = new Map();
 const servicePath = (service) => '/servicos/' + service.slug + '/';
 const cityPath = (city) => '/cidades/' + city.slug + '/';
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const org = { '@type': 'Organization', '@id': origin + '/#organizacao', name: 'DropFlow', url: origin };
+const org = {
+  '@type': 'Organization', '@id': origin + '/#organizacao', name: 'DropFlow', url: origin,
+  description: 'Automação de processos, integração de sistemas e inteligência artificial para empresas.',
+  email: 'contato@dropflow.com.br', telephone: '+5547997676672',
+  sameAs: ['https://dropflow.com.br/'],
+  contactPoint: { '@type': 'ContactPoint', telephone: '+5547997676672', contactType: 'Atendimento comercial', availableLanguage: 'pt-BR', url: origin + '/contato/' }
+};
 const cityLink = (city) => '<a href="' + cityPath(city) + '">' + escape(city.name) + '</a>';
 const list = (items) => '<ul class="points">' + items.map((item) => '<li>' + item + '</li>').join('') + '</ul>';
 const navigation = '<a href="/#solucoes">Soluções</a><a href="/#crmwhats">CRMWhats</a><a href="/#metodo">Como funciona</a><a href="/#conteudos">Conteúdos</a>';
@@ -47,7 +54,8 @@ function addPage(path, title, description, body, parents = [], schema = []) {
     crumbs.map(([label, url], index) => index === crumbs.length - 1
       ? '<span aria-current="page">' + escape(label) + '</span>'
       : '<a href="' + url + '">' + escape(label) + '</a>').join('<span aria-hidden="true">/</span>') + '</nav>' : '';
-  const graph = [org, ...schema];
+  const graph = [org, { '@type': 'WebSite', '@id': origin + '/#site', url: origin, name: 'DropFlow', inLanguage: 'pt-BR', publisher: { '@id': org['@id'] } },
+    { '@type': path === '/sobre/' ? 'AboutPage' : path === '/contato/' ? 'ContactPage' : 'WebPage', '@id': canonical + '#pagina', url: canonical, name: title, description, inLanguage: 'pt-BR', isPartOf: { '@id': origin + '/#site' }, about: { '@id': org['@id'] } }, ...schema];
   if (crumbs.length) {
     graph.push({
       '@type': 'BreadcrumbList',
@@ -66,6 +74,9 @@ function addPage(path, title, description, body, parents = [], schema = []) {
   <meta property="og:locale" content="pt_BR"><meta property="og:type" content="website">
   <meta property="og:title" content="${escape(title)} | DropFlow">
   <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}">
+  <meta property="og:site_name" content="DropFlow"><meta property="og:image" content="${origin}/images/fluxo-inteligente.webp">
+  <meta property="og:image:alt" content="Ilustração de tecnologia e fluxos digitais da DropFlow">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/design.css">
   <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>
 </head>
@@ -85,7 +96,7 @@ function addPage(path, title, description, body, parents = [], schema = []) {
   </div></header>`}
   <main id="conteudo"${path === '/' ? '' : ' class="wrap"'}>${breadcrumbs}${body}</main>
   <footer class="footer"><div class="wrap footer-row"><a class="brand" href="/"><span class="mark" aria-hidden="true">↗</span>Drop<span>Flow</span></a>
-    <nav aria-label="Links do rodapé"><a href="/servicos/">Serviços</a><a href="/cidades/">Áreas atendidas</a><a href="/contato/">Contato</a><a href="https://dropflow.com.br/">DropFlow institucional</a></nav></div></footer>
+    <nav aria-label="Links do rodapé"><a href="/sobre/">Sobre a DropFlow</a><a href="/servicos/">Serviços</a><a href="/cidades/">Áreas atendidas</a><a href="/contato/">Contato</a><a href="https://dropflow.com.br/">DropFlow institucional</a></nav></div></footer>
   <a class="whatsapp-float" href="${contact}" aria-label="Conversar no WhatsApp com a DropFlow">${whatsappIcon}</a>
 </body></html>`);
 }
@@ -103,10 +114,13 @@ addPage('/servicos/', 'Serviços de tecnologia para empresas',
 
 for (const service of services) {
   const related = services.filter((candidate) => candidate !== service).slice(0, 3);
+  const guide = serviceGuides[service.slug];
   addPage(servicePath(service), service.name, service.description,
     intro(service.name, service.description, '<div class="actions"><a class="button" href="' + contact + '?text=' + encodeURIComponent('Olá! Quero conversar sobre ' + service.name.toLowerCase() + ' na minha empresa.') + '">' + whatsappIcon + ' Conversar sobre esta solução</a></div>') +
-    '<section class="service-practice"><p class="eyebrow">Como funciona na prática</p><h2>' + escape(service.examples[0]) + '</h2><p>Partimos do processo atual, definimos as conexões e validamos a execução com sua equipe.</p><ol class="practice-path"><li>Entrada da informação</li><li>Regras e integrações</li><li>Ação e acompanhamento</li></ol></section>' + `<section class="section split"><div><h2>O que pode entrar no projeto</h2>${list(service.examples)}</div>
+    '<section class="service-practice"><p class="eyebrow">Como funciona na prática</p><h2>' + escape(service.examples[0]) + '</h2><p>' + escape(guide.problem) + '</p><ol class="service-workflow">' + guide.workflow.map((step) => '<li>' + escape(step) + '</li>').join('') + '</ol></section>' + `<section class="section split"><div><h2>O que pode entrar no projeto</h2>${list(service.examples)}</div>
     <div class="panel"><h2>O que avaliamos no diagnóstico</h2><p>${service.scope}</p></div></section>
+    <section class="section split"><div><h2>O que precisa estar disponível</h2><p>${escape(guide.requirements)}</p></div><div><h2>Como validar a implantação</h2><p>${escape(guide.validation)}</p></div></section>
+    <section class="section service-questions"><h2>Perguntas sobre ${escape(service.name.toLowerCase())}</h2>${guide.questions.map(([question, answer]) => '<article><h3>' + escape(question) + '</h3><p>' + escape(answer) + '</p></article>').join('')}</section>
     <section class="section"><h2>Serviços relacionados</h2>${serviceCards(related)}</section>` + closing,
     [['Serviços', '/servicos/']], [{ '@type': 'Service', name: service.name, description: service.description, provider: { '@id': org['@id'] } }]);
 }
@@ -150,6 +164,7 @@ for (const city of cities) {
     <p>O diretório inclui ${regionalCities.length} municípios desse recorte regional na mesma UF. Consulte os links abaixo para comparar aplicações em outras cidades.</p>` : ''}
     <p><a href="https://www.ibge.gov.br/cidades-e-estados/${city.uf}.html">Perfil estadual no IBGE</a> · <a href="https://sidra.ibge.gov.br/tabela/4709">Fonte da população</a></p></div>
     <div>${shares}</div></section>
+    <section class="section"><h2>Como funciona o atendimento em ${escape(city.name)}</h2><p>O diagnóstico começa on-line: sua equipe apresenta o processo, os sistemas utilizados e uma situação que precisa melhorar. A viabilidade, as integrações e os critérios de entrega são definidos para a operação.</p><p>Os dados municipais acima têm as datas de referência indicadas. Os exemplos são possibilidades de aplicação, não relatos de clientes ou resultados obtidos em ${escape(city.name)}. Esta página não representa uma unidade física local. O perfil econômico municipal não determina as necessidades de cada empresa.</p><p>Para preparar a conversa, consulte o escopo das soluções abaixo e <a href="/sobre/">conheça a atuação da DropFlow</a>.</p></section>
     <section class="section"><h2>Soluções para empresas em ${city.name}</h2>${serviceCards(localServices)}</section>
     <section class="section directory"><h2>Outras cidades de ${escape(city.state)}</h2>${list(nearby.map(cityLink))}</section>` + closing,
     [...cityIndex, [city.state, statePath(city.uf)]],
@@ -163,6 +178,13 @@ addPage('/contato/', 'Contato e diagnóstico',
   `<section class="section split"><div class="panel"><h2>WhatsApp</h2><p>(47) 99767-6672</p>
   <a class="button" href="${contact}">Abrir conversa</a></div>
   <div class="panel"><h2>E-mail</h2><p><a href="mailto:contato@dropflow.com.br">contato@dropflow.com.br</a></p></div></section>`);
+
+addPage('/sobre/', 'Sobre a DropFlow: automação, sistemas e IA',
+  'Conheça a atuação da DropFlow em automação, integração de sistemas, IA e CRMWhats, o processo de diagnóstico e os canais oficiais de contato.',
+  intro('Tecnologia conectada ao processo da sua empresa', 'A DropFlow trabalha com automação de processos, integração de sistemas e inteligência artificial para empresas. O ponto de partida é entender como a equipe recebe informações, decide e acompanha cada entrega.') +
+  `<section class="section split"><div><h2>O que a DropFlow faz</h2><p>Os projetos podem conectar ERP, CRM e WhatsApp, organizar rotinas operacionais, implementar agentes de IA e desenvolver sistemas, sites, portais e painéis de dados. Cada solução depende das ferramentas existentes e das regras do processo.</p><p><a href="/servicos/">Conheça os serviços e seus requisitos</a>.</p></div><div class="panel"><h2>CRMWhats e canais oficiais</h2><p>O CRMWhats é um produto da DropFlow para organizar o atendimento comercial pelo WhatsApp. Conheça a apresentação do produto, os recursos e as condições pelo canal oficial.</p><p><a href="https://dropflow.com.br/crmwhats/">Conhecer o CRMWhats</a> · <a href="https://dropflow.com.br/">Site institucional DropFlow</a></p></div></section>
+  <section class="section"><h2>Como começa um projeto</h2><ol class="service-workflow"><li>Apresente um processo real, as ferramentas utilizadas e os pontos que exigem retrabalho.</li><li>Defina com a equipe o escopo, as dependências de integração e os critérios de validação.</li><li>Avalie uma entrega delimitada antes de ampliar a solução para outras rotinas.</li></ol><p>O diagnóstico pode começar on-line. As páginas de municípios apresentam contexto estatístico e possibilidades de aplicação; não indicam a existência de filiais ou clientes naquela localidade.</p></section>
+  <section class="section"><h2>Fale com a DropFlow</h2><p>WhatsApp: <a href="${contact}">(47) 99767-6672</a><br>E-mail: <a href="mailto:contato@dropflow.com.br">contato@dropflow.com.br</a></p><p><a href="/contato/">Conte sobre seu projeto</a>.</p></section>`);
 
 async function write(relativePath, content) {
   const file = fileURLToPath(new URL('../website/' + relativePath, import.meta.url));

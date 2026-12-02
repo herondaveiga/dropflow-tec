@@ -116,6 +116,10 @@ button:disabled { cursor: default; opacity: .4; }
 .service-practice { padding: 2rem; border-left: 2px solid var(--yellow); background: var(--surface); }
 .service-practice h2 { max-width: 27ch; }
 .practice-path { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-top: 2rem; padding-left: 1.2rem; }
+.service-workflow { max-width: 75ch; padding-left: 1.4rem; }
+.service-workflow li { padding: .6rem 0 .6rem .4rem; }
+.service-workflow li::marker { color: var(--yellow, #ffcb32); font-weight: 700; }
+.service-questions article { max-width: 75ch; padding: 1.2rem 0; border-bottom: 1px solid var(--border); }
 .header { position: relative; }
 .intro h1 { max-width: 18ch; }
 .intro .lead { max-width: 55ch; }

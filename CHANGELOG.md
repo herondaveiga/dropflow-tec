@@ -1,5 +1,14 @@
 # Changelog
 
+## Não versionado — 2026-12-01
+
+- Aprofundadas as oito páginas de serviços com fluxos, requisitos, validação e perguntas específicas.
+- Criada a página Sobre a DropFlow e ampliados os dados estruturados de organização, site e páginas com canais oficiais.
+- Adicionados metadados de imagem para compartilhamento e contexto transparente sobre atendimento remoto nas páginas municipais.
+- Adicionada verificação automatizada das páginas geradas, metadados, links e sitemap.
+- Configurados no Coolify os redirecionamentos permanentes para HTTPS e do endereço com www para o endereço sem www.
+- Preservados os endereços, as animações e os canais de contato existentes. O projeto permanece sem versão numérica identificada.
+
 ## Não versionado — 2026-11-30
 
 - Removida a barra inferior de controles do fluxo. Reprodução em loop com retorno da quarta à primeira etapa, pausa durante navegação por foco e respeito ao movimento reduzido.
