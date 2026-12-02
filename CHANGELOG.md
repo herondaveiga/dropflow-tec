@@ -1,5 +1,11 @@
 # Changelog
 
+## Não versionado — 2026-12-02 — Redirecionamento com recuperação
+
+- Obtida cópia exata da configuração Nginx ativa da aplicação, conferida pelo SHA-256 na origem e localmente.
+- Após essa verificação, salva uma configuração que preserva as regras anteriores e acrescenta somente redirecionamento permanente do hostname técnico para o domínio público, com caminho e parâmetros.
+- Guardadas configuração anterior e proposta somente no ambiente local, fora do repositório público. Adicionados procedimento de recuperação e verificações HTTP parametrizadas do redirecionamento. Nenhum proxy global ou outro sistema foi alterado; o projeto segue sem versão numérica.
+
 ## Não versionado — 2026-12-02 — Mensuração e intenção comercial
 
 - Criada propriedade GA4 exclusiva do domínio `.tec.br`, com evento principal de intenção de contato e dimensão da posição do botão.

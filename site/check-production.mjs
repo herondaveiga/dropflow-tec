@@ -37,6 +37,14 @@ await Promise.all(Array.from({length:6},async()=>{
 const routes=[['http://dropflow.tec.br/referencias/municipios/?conferencia=1',301,origin+'/referencias/municipios/?conferencia=1'],
   ['https://www.dropflow.tec.br/referencias/municipios/?conferencia=1',301,origin+'/referencias/municipios/?conferencia=1'],
   [origin+'/referencias/municipios/9999999/',404,null]];
+const technicalOrigin=process.env.DROPFLOW_TECHNICAL_ORIGIN;
+if(technicalOrigin) {
+  const url=new URL(technicalOrigin);
+  if(url.protocol!=='https:' || url.origin!==technicalOrigin || url.origin===origin) throw new Error('Origem técnica inválida');
+  routes.push([technicalOrigin+'/referencias/municipios/?conferencia=1',301,origin+'/referencias/municipios/?conferencia=1'],
+    [technicalOrigin+'/',301,origin+'/'],
+    ['http://'+url.host+'/referencias/municipios/?conferencia=1',301,technicalOrigin+'/referencias/municipios/?conferencia=1']);
+}
 for(const [url,status,location] of routes) {
   try {
     const response=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(25000)});
@@ -44,5 +52,5 @@ for(const [url,status,location] of routes) {
     if(response.status!==status || (location && response.headers.get('location')!==location)) throw new Error(`Resposta inesperada: ${response.status} ${response.headers.get('location')}`);
   } catch(error) { failures.push({path:url,error:error.message}); }
 }
-console.log(JSON.stringify({pages:pages.length,resources:paths.length,routingChecks:routes.length,recoveredOnRetry:recovered,failures},null,2));
+console.log(JSON.stringify({pages:pages.length,resources:paths.length,routingChecks:routes.length,technicalRoutingChecks:technicalOrigin?3:0,recoveredOnRetry:recovered,failures},null,2));
 if(failures.length) process.exitCode=1;

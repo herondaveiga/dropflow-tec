@@ -45,3 +45,5 @@ A pendência anterior de identificação GA4 foi resolvida: propriedade própria
 O Search Console já processou as 7.201 URLs do sitemap anterior, mas o relatório de indexação ainda tem referência de 26/11. O aviso explicativo de métricas acrescenta uma página, totalizando 7.202. Casos reais autorizados e medição de vendas no CRM continuam dependentes de evidência e definição operacional.
 
 A geração da configuração Nginx para redirecionar o host técnico foi bloqueada pela revisão automática por sobrescrever a configuração de produção sem backup verificado. A ação foi cancelada e nenhum redirecionamento desse host foi aplicado. HTTPS e www existentes permanecem configurados.
+
+Posteriormente, foi possível ler a configuração ativa e conferir uma cópia byte a byte por SHA-256. Com essa recuperação concreta, a configuração restrita foi salva sem utilizar “Generate default”. O procedimento está em `infra/`; a configuração e o backup ficam apenas em `.local/seo-recovery/`, fora do Git. A publicação deve ser acompanhada das novas verificações de redirecionamento de `check-production.mjs`.
